@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <title>QuickLink - Expired Link</title>
+  <style>
+    :root {
+      --background: #f8f9fc;
+      --foreground: #374151;
+      --card: #ffffff;
+      --card-foreground: #1f2937;
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --muted: #e2e8f0;
+      --muted-foreground: #64748b;
+      --accent: #ede9fe;
+      --accent-foreground: #7c3aed;
+      --border: #e2e8f0;
+      --input: #f8fafc;
+      --ring: rgba(99, 102, 241, 0.5);
+      --danger: #ef4444;
+      --danger-light: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-image: 
+        radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.03) 0%, transparent 45%);
+    }
+    
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.02em;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .decorative-circle {
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      opacity: 0.03;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      pointer-events: none;
+    }
+    
+    .expired-card {
+      background-color: var(--card);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      max-width: 36rem;
+      width: 90%;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      margin: 0 1rem;
+    }
+    
+    .expired-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--danger), #f87171, var(--danger));
+      opacity: 0.8;
+    }
+    
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.1); }
+      50% { box-shadow: 0 0 20px 5px rgba(239, 68, 68, 0.15); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.1); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+    
+    .expired-icon-container {
+      background-color: rgba(239, 68, 68, 0.1);
+      padding: 1rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      margin-bottom: 1.5rem;
+    }
+    
+    .stats-card {
+      background-color: var(--secondary);
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 1.5rem;
+      animation: fadeIn 0.8s ease-in-out forwards;
+    }
+    
+    .home-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1.25rem;
+      transition: all 0.2s ease;
+      color: var(--foreground);
+      background-color: var(--secondary);
+      border: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+    
+    .home-button:hover {
+      background-color: var(--muted);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    @media (max-width: 640px) {
+      .expired-card {
+        padding: 2rem 1rem;
+      }
+      
+      .decorative-circle {
+        opacity: 0.02;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased h-full">
+  <div class="decorative-circle" style="width: 300px; height: 300px; top: -100px; right: -50px;"></div>
+  <div class="decorative-circle" style="width: 350px; height: 350px; bottom: -100px; left: -100px;"></div>
+  
+  <div class="expired-card">
+    <div class="expired-icon-container pulse-glow">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+    </div>
+    
+    <h1 class="text-2xl md:text-3xl font-bold mb-2 logo-text">
+      Link<span class="gradient-text">Shrink</span>
+    </h1>
+    
+    <div class="mt-6 mb-4">
+      <h2 class="text-xl font-semibold text-foreground mb-2">This link has expired</h2>
+      <p class="text-muted-foreground max-w-md mx-auto">
+        The shortened URL you're trying to access is no longer available. 
+        Please contact the creator for assistance or generate a new link.
+      </p>
+    </div>
+    
+    {% if is_creator %}
+    <div class="flex justify-center">
+      <div class="stats-card">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-danger mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <div class="text-left">
+          <p class="text-xs text-muted-foreground">Total Visits Before Expiring</p>
+          <p class="text-sm font-medium text-secondary-foreground">{{ visit_count }}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    
+    <a href="/" class="home-button mt-6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+      <span>Return to Homepage</span>
+    </a>
+  </div>
+</body>
+</html>
